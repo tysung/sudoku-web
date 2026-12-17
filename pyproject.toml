@@ -1,0 +1,18 @@
+[project]
+name = "sudoku-web"
+version = "0.1.0"
+description = "Sudoku in pygame, playable in the browser"
+requires-python = ">=3.10"
+dependencies = [
+    "pygame-ce>=2.5.8",
+]
+
+[dependency-groups]
+dev = [
+    "pygbag>=0.9.3",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["game"]
+testpaths = ["tests"]
