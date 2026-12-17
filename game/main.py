@@ -1,6 +1,7 @@
 """Sudoku in pygame. Runs on the desktop, and in the browser through pygbag."""
 
 import asyncio
+import random
 import time
 
 import pygame
@@ -369,6 +370,8 @@ class App:
 
 async def main():
     if storage.IN_BROWSER:
+        # Python in the browser starts from the same random state on every page load.
+        random.seed(time.time_ns())
         storage.window.document.body.style.background = "#eef1f5"  # same as BACKGROUND
     app = App()
     clock = pygame.time.Clock()
